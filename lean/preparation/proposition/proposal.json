@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $x\\ge 2$ be real, and let $\\Omega(n)$ count prime factors of a positive integer $n$ with multiplicity, with $\\Omega(1)=0$. Put",
+      "id": "real-cutoffs",
+      "lean_fragment": "Filter.Tendsto\n    (fun x : ℝ =>\n      (∑ n ∈ Finset.Icc 1 (Nat.floor x), z ^ omega n / (n : ℂ)) -\n        h * Complex.cpow (Real.log x : ℂ) z)\n    Filter.atTop (𝓝 (0 : ℂ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $\\Omega(n)$ count prime factors of a positive integer $n$ with multiplicity, with $\\Omega(1)=0$.",
+      "id": "prime-factor-multiplicity",
+      "lean_fragment": "let omega : ℕ → ℕ := fun n => n.factorization.sum (fun _ exponent => exponent)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "V_4^*(x)=\\sum_{1\\le n\\le x}\\frac{(-i)^{\\Omega(n)}}{n},",
+      "id": "starred-partial-sum",
+      "lean_fragment": "∑ n ∈ Finset.Icc 1 (Nat.floor x), z ^ omega n / (n : ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "H(-i)=\\frac{1}{\\Gamma(1-i)}\n\\prod_{p\\ \\mathrm{prime}}\\left(1+\\frac{i}{p}\\right)^{-1}\n\\left(1-\\frac{1}{p}\\right)^{-i}.",
+      "id": "euler-product-coefficient",
+      "lean_fragment": "let h : ℂ :=\n    (∏' p : ℕ, if Nat.Prime p then\n      (1 - z / (p : ℂ))⁻¹ * Complex.cpow (1 - 1 / (p : ℂ)) z\n      else 1) / Complex.Gamma (1 + z)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In Theorem One dot Four, Sun defines the complex constant $C_4$ by the asymptotic formula\n\n$$\nV_4^*(x)=H(-i)(\\log x)^{-i}+C_4+O\\!\\left(\\frac{1}{\\log x}\\right)\n\\qquad (x\\to\\infty).\n$$\n\nDoes $C_4=0$?",
+      "id": "additive-constant-vanishes",
+      "lean_fragment": "Filter.Tendsto\n    (fun x : ℝ =>\n      (∑ n ∈ Finset.Icc 1 (Nat.floor x), z ^ omega n / (n : ℂ)) -\n        h * Complex.cpow (Real.log x : ℂ) z)\n    Filter.atTop (𝓝 (0 : ℂ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e67b42ccebe74d5864af7c69fe0018a75391e413",
+  "reading": {
+    "en": {
+      "contribution": "The formal proposition expresses the proposed vanishing as a limit over real cutoffs. It uses the prime-factor count with multiplicity and Sun’s exact Euler-product coefficient. The published expansion identifies the limit of the difference with the additive constant.",
+      "credit": "Zhi-Wei Sun gave the expansion in Theorem One dot Four and proposed vanishing in Remark One dot Three. In that remark Sun credited D. Broadhurst with the closed form for the modulus of the oscillatory coefficient.",
+      "motivation": "The fourth-order starred sum has an oscillatory main term and a constant offset. The question asks whether subtracting the oscillatory main term makes the remaining error tend to zero.",
+      "statement": "In Theorem One dot Four, Sun defines the complex constant $C_4$ by the asymptotic formula\n\n$$\nV_4^*(x)=H(-i)(\\log x)^{-i}+C_4+O\\!\\left(\\frac{1}{\\log x}\\right)\n\\qquad (x\\to\\infty).\n$$\n\nDoes $C_4=0$?",
+      "title": "Does the additive constant in Sun’s fourth-order starred zeta sum vanish?"
+    },
+    "zh": {
+      "contribution": "形式命题对趋于正无穷的实截点写出零极限，采用按重数计的素因子个数及孙智伟给出的欧拉乘积系数。原文的渐近展开将差值的极限确定为所问加法常数。",
+      "credit": "孙智伟在定理一点四给出渐近展开，并在备注一点三试探性地提出加法常数为零。同一备注将振荡项系数模长的闭式归功于布罗德赫斯特。",
+      "motivation": "四阶带星部分和具有振荡主项和加法常数。原题询问减去振荡主项以后，余下的差值是否趋于零。",
+      "statement": "孙智伟在定理一点四中由下列渐近式确定复常数 $C_4$。\n\n$$\nV_4^*(x)=H(-i)(\\log x)^{-i}+C_4+O\\!\\left(\\frac{1}{\\log x}\\right)\n\\qquad (x\\to\\infty).\n$$\n\n问 $C_4=0$ 是否成立？",
+      "title": "孙智伟四阶带星泽塔部分和的加法常数是否为零？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-030816-89F6-SunFourthOrderStarredZetaAdditiveConstantVanishes",
+  "review_scope": {
+    "boundary_cases": "The unit term is included with multiplicity zero. At an integer cutoff the summand at that integer is included. The logarithmic base is positive throughout the cutoff range eventually used by the limit.",
+    "correspondence": {
+      "conclusion": "The difference between the starred finite sum and its oscillatory main term tends to zero as the real cutoff tends to positive infinity.",
+      "correspondence": "Equation One dot Seventeen expresses this difference as the additive constant plus an error of order the reciprocal of the logarithm. The error vanishes and uniqueness of the complex limit yields both directions of the equivalence.",
+      "definitions": "The summand uses the additive prime-factor count with multiplicity, the reciprocal of the positive integer, and the fixed base negative imaginary unit. The leading coefficient is the starred Euler product with its gamma normalization.",
+      "hypotheses": "The fourth order is fixed. The source expansion applies for real cutoffs at least two, a condition that holds eventually in the real at-top filter. The coefficient specializes the source formula at a complex number of modulus one.",
+      "reviewer": "site-review-EHm5hen7rTRpFLXRdUJAjnWP8nB71-05_GseH_WqjoQ",
+      "scope": "The target covers the uppercase fourth-order constant attached to the starred sum. The other constants in the remark use a different order or the distinct-prime-factor sum, and the modulus formula concerns the leading coefficient.",
+      "source_statement": "In the parenthesis in Remark One dot Three Sun proposes that the additive constant in the second expansion of Equation One dot Seventeen is zero."
+    },
+    "dependencies": "The arithmetic function is from Equation One dot Two, the product coefficient from Equation One dot Eleven, and the fixed-order expansion from Equation One dot Seventeen. Lean uses Mathlib for factorization, finite sums, the infinite product, complex powers, gamma and filters.",
+    "domains": "Real cutoffs tend to positive infinity. Positive natural numbers index the sum, primes index the effective Euler product, and values and limits are complex.",
+    "nonvacuity": "The real at-top filter has points arbitrarily far above two and the sum and main term carry fixed explicit definitions. Zero is specified as the limit, so the source theorem establishing an unspecified constant cannot discharge the target merely by supplying a constant.",
+    "preparer": "site-publication-e67b42ccebe74d5864af7c69fe0018a75391e413",
+    "reviewer": "site-review-EHm5hen7rTRpFLXRdUJAjnWP8nB71-05_GseH_WqjoQ",
+    "source_sha256": "fdc6cad3e63820a635145b560eb2d6d4df4af49f8105f619e26f98264e268780",
+    "target_digest": "c4947d4961f3e1364bd03717973bce40d75b092aa7c66ea89758caae51f25c46"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Page six, Remark One dot Three, the tentative vanishing claim for the additive constant of the fourth-order starred sum. Equation One dot Seventeen on the same page specifies the asymptotic expansion.",
+    "path": "README.md",
+    "prior_credit": "Sun obtained the expansion and tentatively proposed the vanishing. In the same remark he credits D. Broadhurst with simplifying the modulus of the oscillatory coefficient.",
+    "revision": "e67b42ccebe74d5864af7c69fe0018a75391e413",
+    "sha256": "fdc6cad3e63820a635145b560eb2d6d4df4af49f8105f619e26f98264e268780"
+  },
+  "source_digest": "fdc6cad3e63820a635145b560eb2d6d4df4af49f8105f619e26f98264e268780",
+  "sources": {
+    "README.md": {
+      "sha256": "fdc6cad3e63820a635145b560eb2d6d4df4af49f8105f619e26f98264e268780"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Topology\n\ndef wishpool_target_prop : Prop :=\n  let z : ℂ := -Complex.I\n  let omega : ℕ → ℕ := fun n => n.factorization.sum (fun _ exponent => exponent)\n  let h : ℂ :=\n    (∏' p : ℕ, if Nat.Prime p then\n      (1 - z / (p : ℂ))⁻¹ * Complex.cpow (1 - 1 / (p : ℂ)) z\n      else 1) / Complex.Gamma (1 + z)\n  Filter.Tendsto\n    (fun x : ℝ =>\n      (∑ n ∈ Finset.Icc 1 (Nat.floor x), z ^ omega n / (n : ℂ)) -\n        h * Complex.cpow (Real.log x : ℂ) z)\n    Filter.atTop (𝓝 (0 : ℂ))\n",
+    "state": "preparing",
+    "target_digest": "c4947d4961f3e1364bd03717973bce40d75b092aa7c66ea89758caae51f25c46"
+  },
+  "target_id": "proposition"
+}

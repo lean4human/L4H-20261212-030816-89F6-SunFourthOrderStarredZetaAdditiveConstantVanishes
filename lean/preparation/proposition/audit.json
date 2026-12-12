@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At an integral cutoff the upper term is included. At a nonintegral cutoff the largest included integer is the floor.",
+      "clause": "real-cutoffs",
+      "conclusion": "The topology is on the complex-valued residual and the limit is taken as the real argument tends to positive infinity.",
+      "definitions": "The cutoff is represented by the inclusive interval from one through the natural floor of the real argument.",
+      "dependencies": "The domain is the real cutoff in Theorem One dot Four. The matching Lean operations are the natural floor, the finite interval and the real at-top filter.",
+      "hypotheses": "Sun starts the expansion at two. Every sufficiently large real cutoff meets that condition, and restricting to that tail preserves the same limit.",
+      "nonvacuity": "Real cutoffs at least two form a cofinal tail and the real at-top filter is nontrivial. The limit imposes a genuine asymptotic condition.",
+      "quantifiers": "The real at-top filter tests arbitrarily large real cutoffs. The internal sum uses a natural-number index at each real cutoff.",
+      "scope_and_credit": "The cutoff is the one used for the fourth-order starred expansion in Sun’s paper and it remains real throughout the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The factorization of one has empty support and yields zero. A repeated prime contributes its full exponent, including at prime powers.",
+      "clause": "prime-factor-multiplicity",
+      "conclusion": "Each term has exactly the exponent used by Sun’s starred function at order four, independently of the real cutoff once the term is included.",
+      "definitions": "The exponent at each prime is its multiplicity. Summing those exponents gives Sun’s uppercase omega function.",
+      "dependencies": "Sun’s Equation One dot Two uses total multiplicity. Lean’s natural factorization exponent sum is the corresponding standard construction.",
+      "hypotheses": "The arithmetic function is used on positive integers because the first summation index is one and the upper index is the natural floor.",
+      "nonvacuity": "The sum always includes one for cutoffs at least two and admits prime powers as the cutoff grows, so multiplicity has a substantive role.",
+      "quantifiers": "For each positive integer in the sum, the factorization exponents are summed over the finite support of its natural prime factorization.",
+      "scope_and_credit": "Sun’s uppercase omega gives the starred summand. The lowercase function that counts distinct factors belongs to the separate unstarred question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first term equals one. Integer endpoints are included, and integers strictly above a nonintegral cutoff do not enter the finite sum.",
+      "clause": "starred-partial-sum",
+      "conclusion": "The sum in the limit is precisely the fourth-order starred partial sum before subtracting its oscillatory term.",
+      "definitions": "At order four the negative complex root of unity is the negative imaginary unit. The numerator raises it to the multiplicity count, and the denominator is the integer coerced to a complex number.",
+      "dependencies": "Equation One dot Two supplies the summand and Theorem One dot Four defines the partial sum. The target uses a finite interval and natural powers.",
+      "hypotheses": "All indices of the finite sum are positive, so its reciprocals are defined with nonzero denominators.",
+      "nonvacuity": "The summation range is nonempty for the entire source tail, and it contains arbitrarily many terms as the real cutoff increases.",
+      "quantifiers": "For each real cutoff, the sum is over all positive integers at most that cutoff, with the order fixed at four.",
+      "scope_and_credit": "The fourth-order starred sum is Sun’s defined object. The numerator, reciprocal weight and inclusive cutoff are all necessary for identifying the uppercase constant.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Identity factors account for zero, one and all composite naturals. The gamma argument has real part one and each prime factor’s reciprocal denominator is nonzero.",
+      "clause": "euler-product-coefficient",
+      "conclusion": "The product divided by gamma at one minus the imaginary unit is the exact leading coefficient in the fourth-order starred expansion.",
+      "definitions": "At the negative imaginary unit, each prime contributes the inverse of one plus the imaginary unit over that prime and the negative imaginary power of one minus the prime reciprocal. The whole product is divided by gamma at one minus the imaginary unit.",
+      "dependencies": "The formula uses Sun’s Equation One dot Eleven and the displayed product immediately following it. On positive real bases the principal complex logarithm agrees with the real logarithm.",
+      "hypotheses": "The modulus of the chosen complex parameter is one, within the source bound of two. Every prime is at least two, so the real base of the powered factor is positive.",
+      "nonvacuity": "The coefficient is specified by an actual Euler product, whose first-order terms cancel so the factors differ from one by a summable prime reciprocal-square bound.",
+      "quantifiers": "The coefficient is fixed once the order is four, and its product uses every prime. Lean indexes by naturals with identity factors at nonprimes.",
+      "scope_and_credit": "Sun defines the full complex coefficient. Broadhurst’s contribution recorded in Remark One dot Three gives its modulus only.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The logarithmic base is positive on the source range, so the target uses the same branch. Behavior at small cutoffs does not affect either direction of the limit equivalence.",
+      "clause": "additive-constant-vanishes",
+      "conclusion": "If the additive constant vanishes, the residual tends to zero. If the Lean limit holds, the same residual tends to the source constant by the expansion, and uniqueness forces it to be zero.",
+      "definitions": "The residual subtracts the entire oscillatory term, using the defined complex coefficient and the logarithm to the negative imaginary power.",
+      "dependencies": "The bridge is the second expansion in Equation One dot Seventeen and uniqueness of limits in the complex numbers. The Lean proposition itself uses the explicit residual as a single limit statement.",
+      "hypotheses": "The source expansion holds on the cofinal range starting at two. Its inverse-logarithmic error tends to zero and the logarithm is positive there.",
+      "nonvacuity": "The expansion gives a specified residual limit without establishing its vanishing. Fixing that limit to zero preserves the substantive question.",
+      "quantifiers": "The additive constant is fixed by the fourth-order starred expansion and is independent of the cutoff. The Lean limit ranges over real cutoffs tending to positive infinity.",
+      "scope_and_credit": "Sun explicitly poses this vanishing in Remark One dot Three. The theorem provides the expansion and the proof identifies this constant with the corresponding specialization of the general starred expansion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0179a2eb85aa60358a4e65003459f21c659e2b737b78d5e7b71eb674aee8de63",
+  "repository": "lean4human/L4H-20261212-030816-89F6-SunFourthOrderStarredZetaAdditiveConstantVanishes",
+  "reviewer_operation": "site-review-EHm5hen7rTRpFLXRdUJAjnWP8nB71-05_GseH_WqjoQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I matched Sun’s own parenthetical vanishing question in Remark One dot Three to the uppercase additive constant of the second expansion in Equation One dot Seventeen. Equation One dot Two fixes the starred arithmetic function, Theorem One dot Four fixes the real cutoff and the reciprocal weight, and Equation One dot Eleven fixes the Euler-product coefficient. The frozen proposition keeps that whole residual and asks for its complex limit to be zero. The source error tends to zero, so uniqueness of limits gives equivalence with the original vanishing question. The other constants mentioned in the remark are separate questions, and the coefficient modulus is separate prior credit.",
+  "source_digest": "fdc6cad3e63820a635145b560eb2d6d4df4af49f8105f619e26f98264e268780",
+  "target_id": "proposition"
+}
