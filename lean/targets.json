@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-030816-89F6-SunFourthOrderStarredZetaAdditiveConstantVanishes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In Theorem One dot Four, Sun defines the complex constant $C_4$ by the asymptotic formula\n\n$$\nV_4^*(x)=H(-i)(\\log x)^{-i}+C_4+O\\!\\left(\\frac{1}{\\log x}\\right)\n\\qquad (x\\to\\infty).\n$$\n\nDoes $C_4=0$?",
+          "title": "Does the additive constant in Sun’s fourth-order starred zeta sum vanish?",
+          "value": "The question determines whether the oscillatory main term alone approximates the starred partial sum with an error tending to zero."
+        },
+        "zh": {
+          "statement": "孙智伟在定理一点四中由下列渐近式确定复常数 $C_4$。\n\n$$\nV_4^*(x)=H(-i)(\\log x)^{-i}+C_4+O\\!\\left(\\frac{1}{\\log x}\\right)\n\\qquad (x\\to\\infty).\n$$\n\n问 $C_4=0$ 是否成立？",
+          "title": "孙智伟四阶带星泽塔部分和的加法常数是否为零？",
+          "value": "此题确定带星部分和能否仅用振荡主项逼近，且差值趋于零。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Page six, Remark One dot Three, the tentative vanishing claim for the additive constant of the fourth-order starred sum. Equation One dot Seventeen on the same page specifies the asymptotic expansion.",
+        "path": "README.md",
+        "prior_credit": "Sun obtained the expansion and tentatively proposed the vanishing. In the same remark he credits D. Broadhurst with simplifying the modulus of the oscillatory coefficient.",
+        "revision": "e67b42ccebe74d5864af7c69fe0018a75391e413",
+        "sha256": "fdc6cad3e63820a635145b560eb2d6d4df4af49f8105f619e26f98264e268780"
+      },
+      "state": "preparing",
+      "target_digest": "c4947d4961f3e1364bd03717973bce40d75b092aa7c66ea89758caae51f25c46"
+    }
+  }
 }
