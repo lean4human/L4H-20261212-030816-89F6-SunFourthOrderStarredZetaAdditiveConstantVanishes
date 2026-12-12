@@ -24,6 +24,30 @@
           "value": "此题确定带星部分和能否仅用振荡主项逼近，且差值趋于零。"
         }
       },
+      "review": {
+        "boundary_cases": "The unit term is included with multiplicity zero. At an integer cutoff the summand at that integer is included. The logarithmic base is positive throughout the cutoff range eventually used by the limit.",
+        "correspondence": {
+          "conclusion": "The difference between the starred finite sum and its oscillatory main term tends to zero as the real cutoff tends to positive infinity.",
+          "correspondence": "Equation One dot Seventeen expresses this difference as the additive constant plus an error of order the reciprocal of the logarithm. The error vanishes and uniqueness of the complex limit yields both directions of the equivalence.",
+          "definitions": "The summand uses the additive prime-factor count with multiplicity, the reciprocal of the positive integer, and the fixed base negative imaginary unit. The leading coefficient is the starred Euler product with its gamma normalization.",
+          "hypotheses": "The fourth order is fixed. The source expansion applies for real cutoffs at least two, a condition that holds eventually in the real at-top filter. The coefficient specializes the source formula at a complex number of modulus one.",
+          "reviewer": "site-review-EHm5hen7rTRpFLXRdUJAjnWP8nB71-05_GseH_WqjoQ",
+          "scope": "The target covers the uppercase fourth-order constant attached to the starred sum. The other constants in the remark use a different order or the distinct-prime-factor sum, and the modulus formula concerns the leading coefficient.",
+          "source_statement": "In the parenthesis in Remark One dot Three Sun proposes that the additive constant in the second expansion of Equation One dot Seventeen is zero."
+        },
+        "dependencies": "The arithmetic function is from Equation One dot Two, the product coefficient from Equation One dot Eleven, and the fixed-order expansion from Equation One dot Seventeen. Lean uses Mathlib for factorization, finite sums, the infinite product, complex powers, gamma and filters.",
+        "domains": "Real cutoffs tend to positive infinity. Positive natural numbers index the sum, primes index the effective Euler product, and values and limits are complex.",
+        "evidence": {
+          "audit_sha256": "7071401a0dbbf801032dacc6b5c8204696868d2ca9cc5c8b6ed9ceca283114b5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0179a2eb85aa60358a4e65003459f21c659e2b737b78d5e7b71eb674aee8de63"
+        },
+        "nonvacuity": "The real at-top filter has points arbitrarily far above two and the sum and main term carry fixed explicit definitions. Zero is specified as the limit, so the source theorem establishing an unspecified constant cannot discharge the target merely by supplying a constant.",
+        "preparer": "site-publication-e67b42ccebe74d5864af7c69fe0018a75391e413",
+        "reviewer": "site-review-EHm5hen7rTRpFLXRdUJAjnWP8nB71-05_GseH_WqjoQ",
+        "source_sha256": "fdc6cad3e63820a635145b560eb2d6d4df4af49f8105f619e26f98264e268780",
+        "target_digest": "c4947d4961f3e1364bd03717973bce40d75b092aa7c66ea89758caae51f25c46"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "e67b42ccebe74d5864af7c69fe0018a75391e413",
         "sha256": "fdc6cad3e63820a635145b560eb2d6d4df4af49f8105f619e26f98264e268780"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c4947d4961f3e1364bd03717973bce40d75b092aa7c66ea89758caae51f25c46"
     }
   }
